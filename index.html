@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foco Pomodoro+</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🍅 Foco Pomodoro+</h1>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value" id="statPomodoros">0</span>
+          <span class="stat-label">pomodoros hoje</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statMinutes">0</span>
+          <span class="stat-label">minutos focados</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="timer-card">
+        <div class="modes">
+          <button class="mode-btn active" data-mode="focus" data-minutes="25">Foco</button>
+          <button class="mode-btn" data-mode="short" data-minutes="5">Pausa curta</button>
+          <button class="mode-btn" data-mode="long" data-minutes="15">Pausa longa</button>
+        </div>
+
+        <div class="timer-ring">
+          <svg viewBox="0 0 200 200" class="ring-svg">
+            <circle cx="100" cy="100" r="90" class="ring-bg"></circle>
+            <circle cx="100" cy="100" r="90" class="ring-progress" id="ringProgress"></circle>
+          </svg>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+        </div>
+
+        <div class="controls">
+          <button id="startPauseBtn" class="primary-btn">Começar</button>
+          <button id="resetBtn" class="secondary-btn">Reiniciar</button>
+        </div>
+
+        <div class="ambient">
+          <label class="ambient-label">
+            <input type="checkbox" id="ambientToggle">
+            Som ambiente (chuva suave)
+          </label>
+        </div>
+      </section>
+
+      <section class="tasks-card">
+        <h2>Tarefas de hoje</h2>
+        <form id="taskForm" class="task-form">
+          <input type="text" id="taskInput" placeholder="O que você vai focar agora?" maxlength="80" autocomplete="off">
+          <button type="submit">Adicionar</button>
+        </form>
+        <ul id="taskList" class="task-list"></ul>
+        <p class="empty-hint" id="emptyHint">Nenhuma tarefa ainda. Adicione a primeira acima ☝️</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Feito para hoje. Seus dados ficam só no seu navegador.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
