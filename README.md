@@ -5,10 +5,10 @@ Uma aplicação web simples e eficaz para usar a técnica Pomodoro, com interfac
 ## Características
 
 - ⏱️ **Timer Pomodoro** - Sessões de foco de 25 minutos
-- 🔔 **Pausas** - Pausas curtas (5 min) e longas (15 min) integradas
+- 🔔 **Pausas** - Curta (5 min) após cada foco e longa (15 min) a cada quatro; o próximo modo é selecionado, mas só começa quando você clicar
 - 📊 **Estatísticas** - Acompanhe pomodoros completados e minutos focados
 - 📝 **Gerenciador de Tarefas** - Adicione e acompanhe suas tarefas do dia
-- 🌧️ **Som Ambiente** - Ative chuva suave para melhor concentração
+- 🌧️ **Som Ambiente** - Chuva suave gerada pelo próprio navegador, sem arquivo de áudio
 - 💾 **Dados Locais** - Tudo fica armazenado no seu navegador, privado e rápido
 
 ## Como Usar
@@ -24,11 +24,34 @@ Uma aplicação web simples e eficaz para usar a técnica Pomodoro, com interfac
 - CSS3
 - JavaScript (Vanilla)
 
-## Instalação Futura
+Não há instalação, servidor nem dependências.
 
-Arquivos complementares serão adicionados em breve:
-- `style.css` - Estilos da aplicação
-- `script.js` - Lógica interativa do timer
+## Arquivos
+
+- `index.html` - Estrutura da página
+- `style.css` - Estilos, com tema claro e escuro conforme o sistema
+- `timer-core.js` - Regras de tempo, estatísticas e tarefas, sem acesso à tela
+- `script.js` - Liga as regras à página, ao som e ao armazenamento
+- `test/timer-core.test.js` - Testes das regras
+
+## Regras
+
+- Só um foco completo conta nas estatísticas; foco interrompido não soma minutos.
+- O dia vira à meia-noite no horário do seu aparelho: as estatísticas zeram, as tarefas concluídas saem e as pendentes ficam.
+- Um foco que atravessa a meia-noite conta no dia em que terminou.
+
+## Limitações
+
+- O ciclo em andamento não é salvo: fechar ou recarregar a página o descarta (o navegador pede confirmação).
+- Os dados não sincronizam entre aparelhos e somem se você limpar os dados do navegador.
+
+## Testes
+
+Com Node.js 22 ou superior:
+
+```
+node --test
+```
 
 ## Licença
 
