@@ -38,6 +38,8 @@
           <div class="timer-display" id="timerDisplay">25:00</div>
         </div>
 
+        <p class="timer-status" id="timerStatus" role="status"></p>
+
         <div class="controls">
           <button id="startPauseBtn" class="primary-btn">Começar</button>
           <button id="resetBtn" class="secondary-btn">Reiniciar</button>
@@ -54,7 +56,7 @@
       <section class="tasks-card">
         <h2>Tarefas de hoje</h2>
         <form id="taskForm" class="task-form">
-          <input type="text" id="taskInput" placeholder="O que você vai focar agora?" maxlength="80" autocomplete="off">
+          <input type="text" id="taskInput" placeholder="No que você vai focar agora?" aria-label="Nova tarefa" maxlength="80" autocomplete="off">
           <button type="submit">Adicionar</button>
         </form>
         <ul id="taskList" class="task-list"></ul>
@@ -64,9 +66,11 @@
 
     <footer>
       <p>Feito para hoje. Seus dados ficam só no seu navegador.</p>
+      <p class="storage-warning" id="storageWarning" role="alert" hidden>Este navegador não permitiu salvar. Os dados serão perdidos ao fechar a página.</p>
     </footer>
   </div>
 
+  <script src="timer-core.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

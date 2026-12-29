@@ -1,0 +1,160 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f3f5f1;
+  --card: #ffffff;
+  --text: #20291f;
+  --muted: #5b6659;
+  --line: #d9dfd5;
+  --accent: #c0362c;
+  --on-accent: #ffffff;
+}
+
+body[data-mode="short"] { --accent: #23714a; }
+body[data-mode="long"] { --accent: #2a5f9e; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151a15;
+    --card: #1f261f;
+    --text: #ebf0e8;
+    --muted: #a5b0a2;
+    --line: #364036;
+    --accent: #ff8a7a;
+    --on-accent: #1b1210;
+  }
+  body[data-mode="short"] { --accent: #7fd3a4; }
+  body[data-mode="long"] { --accent: #94c1f5; }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.app { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+h1 { margin: 0; font-size: 1.5rem; }
+h2 { margin: 0 0 1rem; font-size: 1.125rem; }
+
+.stats { display: flex; gap: 1.5rem; }
+.stat { display: flex; align-items: baseline; gap: .4rem; }
+.stat-value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-label { color: var(--muted); font-size: .875rem; }
+
+main { display: grid; gap: 1.5rem; }
+@media (min-width: 48rem) {
+  main { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+.timer-card, .tasks-card {
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.timer-card { text-align: center; }
+
+.modes { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.mode-btn {
+  min-height: 2.75rem;
+  padding: .4rem .9rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+}
+.mode-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.timer-ring { position: relative; max-width: 17rem; margin: 1.5rem auto; }
+.ring-svg { display: block; width: 100%; transform: rotate(-90deg); }
+.ring-bg, .ring-progress { fill: none; stroke-width: 8; }
+.ring-bg { stroke: var(--line); }
+.ring-progress { stroke: var(--accent); }
+.timer-display {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-status { min-height: 1.5rem; margin: 0 0 1rem; color: var(--muted); }
+
+.controls { display: flex; justify-content: center; gap: .75rem; }
+.primary-btn, .secondary-btn, .task-form button {
+  min-height: 2.75rem;
+  padding: .5rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: .6rem;
+  font-weight: 600;
+}
+.primary-btn, .task-form button { background: var(--accent); color: var(--on-accent); }
+.primary-btn { min-width: 8rem; }
+.secondary-btn { background: transparent; border-color: var(--line); }
+
+.ambient { margin-top: 1.25rem; }
+.ambient-label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; cursor: pointer; }
+input[type="checkbox"] { width: 1.2rem; height: 1.2rem; flex: none; margin: 0; accent-color: var(--accent); }
+
+.task-form { display: flex; gap: .5rem; }
+.task-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+}
+.task-form input::placeholder { color: var(--muted); opacity: 1; }
+
+.task-list { margin: 1rem 0 0; padding: 0; list-style: none; }
+.task { display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid var(--line); }
+.task label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: .75rem;
+  min-width: 0;
+  padding: .7rem 0;
+  cursor: pointer;
+}
+.task span { min-width: 0; overflow-wrap: anywhere; }
+.task.done span { color: var(--muted); text-decoration: line-through; }
+.task-remove {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: .6rem;
+  color: var(--muted);
+  font-size: 1.4rem;
+}
+.task-remove:hover { color: var(--text); background: var(--bg); }
+
+.empty-hint { color: var(--muted); }
+footer { margin-top: 1.5rem; color: var(--muted); font-size: .875rem; text-align: center; }
+.storage-warning { color: var(--text); font-weight: 600; }
